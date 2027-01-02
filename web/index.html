@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi Negocio">
+<meta name="theme-color" content="#F6F5EF">
+<script>window.MN_WEB = true;</script>
+<title>Mi Negocio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="splash"><img src="splash.png" alt="Mi Negocio"></div>
+<script src="icons.js"></script>
+<script src="ed25519.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<div id="ios-tip" hidden style="position:fixed;left:8px;right:8px;top:8px;z-index:50;background:#fff;border:1px solid #0F6B45;border-radius:14px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.2);font:15px system-ui,sans-serif;color:#15231C">
+<strong>Instala Mi Negocio en tu iPhone</strong><br>Toca <strong>Compartir</strong> (el cuadro con la flecha) y luego <strong>«Añadir a pantalla de inicio»</strong>. Hazlo <strong>antes de usarla</strong>: lo que escribas en Safari no pasa a la app instalada.
+<div style="text-align:right;margin-top:8px"><button id="ios-tip-x" style="font:inherit;font-weight:700;color:#0F6B45;background:none;border:0;padding:8px">Entendido</button></div></div>
+<script>
+(function () {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var installed = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  var seen = false; try { seen = localStorage.getItem('mn_tip') === '1'; } catch (e) {}
+  var tip = document.getElementById('ios-tip');
+  if (ios && !installed && !seen) tip.hidden = false;
+  document.getElementById('ios-tip-x').onclick = function () { tip.hidden = true; try { localStorage.setItem('mn_tip', '1'); } catch (e) {} };
+})();
+</script>
+</body>
+</html>
